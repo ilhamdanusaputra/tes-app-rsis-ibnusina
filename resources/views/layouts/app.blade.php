@@ -8,31 +8,31 @@
             @vite(['resources/css/app.css', 'resources/js/app.js'])
         @endif
     </head>
-    <body class="min-h-screen bg-slate-100 text-slate-900">
-        <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(8,145,178,0.16),_transparent_26%),radial-gradient(circle_at_bottom_right,_rgba(14,165,233,0.1),_transparent_22%),linear-gradient(to_bottom,_#f8fafc,_#e2e8f0)]">
-            <div class="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 px-4 py-4 sm:px-6 lg:flex-row lg:px-8">
-                <aside class="w-full shrink-0 rounded-[28px] border border-cyan-100 bg-slate-950/95 p-5 text-slate-100 shadow-xl shadow-cyan-950/10 backdrop-blur lg:sticky lg:top-4 lg:w-80 lg:self-start">
-                    <div class="rounded-3xl border border-white/10 bg-white/5 p-5">
+    <body class="min-h-screen bg-slate-100 text-slate-900 lg:h-screen lg:overflow-hidden">
+        <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(8,145,178,0.16),_transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(14,165,233,0.12),_transparent_24%),linear-gradient(to_bottom,_#f8fafc,_#e2e8f0)] lg:flex lg:h-screen">
+            <aside class="w-full shrink-0 border-b border-slate-200/70 bg-slate-950/95 px-4 py-4 text-slate-100 shadow-xl shadow-cyan-950/10 backdrop-blur sm:px-6 lg:h-screen lg:w-[320px] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:border-white/10 lg:px-5 lg:py-5">
+                <div class="mx-auto flex h-full max-w-sm flex-col rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.96),rgba(15,23,42,0.88))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                    <div class="rounded-[26px] border border-white/10 bg-white/5 p-5">
                         <p class="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-300">Rawat Jalan</p>
-                        <h1 class="mt-3 text-2xl font-semibold text-white">Pencatatan Pasien</h1>
-                        <p class="mt-2 text-sm leading-6 text-slate-300">Navigasi operasional untuk pendaftaran, laporan, dan pemeliharaan master data rawat jalan.</p>
+                        <h1 class="mt-3 text-[2rem] font-semibold leading-tight text-white">Pencatatan Pasien</h1>
+                        <p class="mt-3 text-sm leading-6 text-slate-300">Navigasi operasional untuk pendaftaran, laporan, dan pemeliharaan master data rawat jalan.</p>
                     </div>
 
-                    <nav class="mt-6 space-y-6 text-sm">
+                    <nav class="mt-6 flex-1 space-y-6 text-sm">
                         <div class="space-y-2">
                             <p class="px-3 text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Operasional</p>
                             <a href="{{ route('patients.index') }}" @class([
-                                'flex items-center justify-between rounded-2xl px-4 py-3 transition',
-                                'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25' => request()->routeIs('patients.*', 'assessments.*'),
-                                'text-slate-200 hover:bg-white/10 hover:text-white' => ! request()->routeIs('patients.*', 'assessments.*'),
+                                'flex items-center justify-between rounded-2xl border px-4 py-3.5 transition',
+                                'border-cyan-300/60 bg-cyan-400 text-slate-950 shadow-[0_12px_30px_rgba(34,211,238,0.22)]' => request()->routeIs('patients.*', 'assessments.*'),
+                                'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('patients.*', 'assessments.*'),
                             ])>
                                 <span>Pendaftaran</span>
                                 <span class="text-xs font-semibold uppercase tracking-[0.24em]">RJ</span>
                             </a>
                             <a href="{{ route('reports.visits') }}" @class([
-                                'flex items-center justify-between rounded-2xl px-4 py-3 transition',
-                                'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25' => request()->routeIs('reports.*'),
-                                'text-slate-200 hover:bg-white/10 hover:text-white' => ! request()->routeIs('reports.*'),
+                                'flex items-center justify-between rounded-2xl border px-4 py-3.5 transition',
+                                'border-cyan-300/60 bg-cyan-400 text-slate-950 shadow-[0_12px_30px_rgba(34,211,238,0.22)]' => request()->routeIs('reports.*'),
+                                'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('reports.*'),
                             ])>
                                 <span>Laporan</span>
                                 <span class="text-xs font-semibold uppercase tracking-[0.24em]">Data</span>
@@ -42,37 +42,43 @@
                         <div class="space-y-2">
                             <p class="px-3 text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Master Data</p>
                             <a href="{{ route('master-data.clinics.index') }}" @class([
-                                'block rounded-2xl px-4 py-3 transition',
-                                'bg-white text-slate-950 shadow-lg shadow-slate-950/20' => request()->routeIs('master-data.clinics.*'),
-                                'text-slate-200 hover:bg-white/10 hover:text-white' => ! request()->routeIs('master-data.clinics.*'),
+                                'block rounded-2xl border px-4 py-3.5 transition',
+                                'border-white/20 bg-white text-slate-950 shadow-[0_10px_24px_rgba(15,23,42,0.18)]' => request()->routeIs('master-data.clinics.*'),
+                                'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('master-data.clinics.*'),
                             ])>
                                 Master Data Poli
                             </a>
                             <a href="{{ route('master-data.doctors.index') }}" @class([
-                                'block rounded-2xl px-4 py-3 transition',
-                                'bg-white text-slate-950 shadow-lg shadow-slate-950/20' => request()->routeIs('master-data.doctors.*'),
-                                'text-slate-200 hover:bg-white/10 hover:text-white' => ! request()->routeIs('master-data.doctors.*'),
+                                'block rounded-2xl border px-4 py-3.5 transition',
+                                'border-white/20 bg-white text-slate-950 shadow-[0_10px_24px_rgba(15,23,42,0.18)]' => request()->routeIs('master-data.doctors.*'),
+                                'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('master-data.doctors.*'),
                             ])>
                                 Master Data Dokter
                             </a>
                             <a href="{{ route('master-data.payment-methods.index') }}" @class([
-                                'block rounded-2xl px-4 py-3 transition',
-                                'bg-white text-slate-950 shadow-lg shadow-slate-950/20' => request()->routeIs('master-data.payment-methods.*'),
-                                'text-slate-200 hover:bg-white/10 hover:text-white' => ! request()->routeIs('master-data.payment-methods.*'),
+                                'block rounded-2xl border px-4 py-3.5 transition',
+                                'border-white/20 bg-white text-slate-950 shadow-[0_10px_24px_rgba(15,23,42,0.18)]' => request()->routeIs('master-data.payment-methods.*'),
+                                'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('master-data.payment-methods.*'),
                             ])>
                                 Master Data Jenis Pembayaran
                             </a>
                         </div>
                     </nav>
-                </aside>
 
-                <main class="min-w-0 flex-1 py-1">
-                    <div class="rounded-[32px] border border-white/70 bg-white/90 p-4 shadow-lg shadow-slate-200/70 backdrop-blur sm:p-6 lg:p-8">
+                    <div class="mt-6 rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 text-xs leading-5 text-slate-400">
+                        Data operasional dan master data memakai shell yang sama agar ritme visual tetap konsisten di semua halaman.
+                    </div>
+                </div>
+            </aside>
+
+            <main class="min-w-0 flex-1 px-4 py-4 sm:px-6 lg:h-screen lg:overflow-y-auto lg:px-8 lg:py-6">
+                <div class="mx-auto flex max-w-[1320px] flex-col gap-5">
+                    <div class="rounded-[32px] border border-white/70 bg-white/88 p-4 shadow-[0_20px_60px_rgba(148,163,184,0.18)] backdrop-blur sm:p-6 lg:p-8">
                         <x-flash-message />
                         {{ $slot }}
                     </div>
-                </main>
-            </div>
+                </div>
+            </main>
         </div>
     </body>
 </html>
