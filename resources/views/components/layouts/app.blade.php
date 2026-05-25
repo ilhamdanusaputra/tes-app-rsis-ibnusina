@@ -13,9 +13,9 @@
             <aside class="w-full shrink-0 border-b border-slate-200/70 bg-slate-950/95 px-4 py-4 text-slate-100 shadow-xl shadow-cyan-950/10 backdrop-blur sm:px-6 lg:h-screen lg:w-[320px] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:border-white/10 lg:px-5 lg:py-5">
                 <div class="mx-auto flex h-full max-w-sm flex-col rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.96),rgba(15,23,42,0.88))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                     <div class="rounded-[26px] border border-white/10 bg-white/5 p-5">
-                        <p class="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-300">Rawat Jalan</p>
-                        <h1 class="mt-3 text-[2rem] font-semibold leading-tight text-white">Pencatatan Pasien</h1>
-                        <p class="mt-3 text-sm leading-6 text-slate-300">Navigasi operasional untuk pendaftaran, laporan, dan pemeliharaan master data rawat jalan.</p>
+                        <p class="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-300">Aplikasi Tes IT RSIS Ibnu Sina</p>
+                        <h1 class="mt-3 text-[2rem] font-semibold leading-tight text-white">Pencatatan Rawat Jalan Pasien</h1>
+                        <p class="mt-3 text-sm leading-6 text-slate-300">Silahkan pilih menu di bawah ini untuk melanjutkan.</p>
                     </div>
 
                     <nav class="mt-6 flex-1 space-y-6 text-sm">
