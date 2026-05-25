@@ -21,6 +21,7 @@ class PatientRegistrationController extends Controller
     public function index(): View
     {
         $visits = Visit::query()
+            ->visibleTo(request()->user())
             ->with(['patient', 'clinic', 'doctor', 'paymentMethod', 'assessment'])
             ->latest('visit_date')
             ->latest('id')

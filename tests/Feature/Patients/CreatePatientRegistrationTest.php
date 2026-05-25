@@ -16,6 +16,7 @@ class CreatePatientRegistrationTest extends TestCase
     public function test_patient_registration_creates_patient_and_visit(): void
     {
         $this->seed();
+        $this->actingAsAdmin();
 
         $clinic = Clinic::query()->firstOrFail();
         $doctor = Doctor::query()->firstOrFail();
@@ -53,6 +54,7 @@ class CreatePatientRegistrationTest extends TestCase
     public function test_patient_index_lists_registered_data(): void
     {
         $this->seed();
+        $this->actingAsAdmin();
 
         $clinic = Clinic::query()->firstOrFail();
         $doctor = Doctor::query()->firstOrFail();
@@ -82,6 +84,7 @@ class CreatePatientRegistrationTest extends TestCase
     public function test_patient_registration_accepts_master_data_rows_created_after_seed(): void
     {
         $this->seed();
+        $this->actingAsAdmin();
 
         $clinic = Clinic::factory()->create([
             'name' => 'Poli Saraf',

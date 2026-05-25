@@ -14,6 +14,7 @@ class ManageClinicsTest extends TestCase
     public function test_clinic_listing_renders_seeded_rows(): void
     {
         $this->seed();
+        $this->actingAsAdmin();
 
         $response = $this->get(route('master-data.clinics.index'));
 
@@ -24,6 +25,8 @@ class ManageClinicsTest extends TestCase
 
     public function test_creating_a_clinic_persists_the_row(): void
     {
+        $this->actingAsAdmin();
+
         $response = $this->post(route('master-data.clinics.store'), [
             'name' => 'Poli Saraf',
         ]);
@@ -38,6 +41,8 @@ class ManageClinicsTest extends TestCase
 
     public function test_updating_a_clinic_changes_the_stored_name(): void
     {
+        $this->actingAsAdmin();
+
         $clinic = Clinic::factory()->create([
             'name' => 'Poli Lama',
         ]);
@@ -57,6 +62,8 @@ class ManageClinicsTest extends TestCase
 
     public function test_clinic_validation_rejects_duplicate_name(): void
     {
+        $this->actingAsAdmin();
+
         Clinic::factory()->create([
             'name' => 'Poli Umum',
         ]);
@@ -72,6 +79,8 @@ class ManageClinicsTest extends TestCase
 
     public function test_updating_missing_clinic_returns_not_found(): void
     {
+        $this->actingAsAdmin();
+
         $response = $this->put(route('master-data.clinics.update', 999999), [
             'name' => 'Poli Hilang',
         ]);
@@ -81,6 +90,8 @@ class ManageClinicsTest extends TestCase
 
     public function test_deleting_a_referenced_clinic_is_blocked(): void
     {
+        $this->actingAsAdmin();
+
         $visit = Visit::factory()->create();
 
         $response = $this->delete(route('master-data.clinics.destroy', $visit->clinic));

@@ -13,6 +13,8 @@ class CancelVisitTest extends TestCase
 
     public function test_cancelling_a_visit_marks_it_cancelled_without_deleting_patient(): void
     {
+        $this->actingAsAdmin();
+
         $visit = Visit::factory()->create();
 
         $response = $this->patch(route('patients.cancel', $visit));
@@ -30,6 +32,8 @@ class CancelVisitTest extends TestCase
 
     public function test_cancelling_an_already_cancelled_visit_keeps_status_stable(): void
     {
+        $this->actingAsAdmin();
+
         $visit = Visit::factory()->create([
             'status' => Visit::STATUS_CANCELLED,
         ]);

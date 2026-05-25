@@ -16,6 +16,7 @@ class UpdatePatientRegistrationTest extends TestCase
     public function test_editing_registration_updates_patient_and_visit_fields(): void
     {
         $this->seed();
+        $this->actingAsAdmin();
 
         $visit = Visit::factory()->create();
         $newClinic = Clinic::factory()->create();
@@ -50,6 +51,7 @@ class UpdatePatientRegistrationTest extends TestCase
     public function test_updating_missing_registration_returns_not_found(): void
     {
         $this->seed();
+        $this->actingAsAdmin();
 
         $clinic = Clinic::query()->firstOrFail();
         $doctor = Doctor::query()->firstOrFail();

@@ -18,6 +18,11 @@
                         <p class="mt-3 text-sm leading-6 text-slate-300">Silahkan pilih menu di bawah ini untuk melanjutkan.</p>
                     </div>
 
+                    <div class="mt-4 rounded-[24px] border border-white/10 bg-white/[0.06] p-4 text-sm text-slate-200">
+                        <p class="font-semibold text-white">{{ auth()->user()->name }}</p>
+                        <p class="mt-1 text-xs uppercase tracking-[0.28em] text-cyan-300">{{ auth()->user()->role }}</p>
+                    </div>
+
                     <nav class="mt-6 flex-1 space-y-6 text-sm">
                         <div class="space-y-2">
                             <p class="px-3 text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Operasional</p>
@@ -39,51 +44,64 @@
                                     </svg>
                                 </span>
                             </a>
-                            <a href="{{ route('reports.visits') }}" @class([
-                                'flex items-center justify-between rounded-2xl border px-4 py-3.5 transition',
-                                'border-cyan-300/60 bg-cyan-400 text-slate-950 shadow-[0_12px_30px_rgba(34,211,238,0.22)]' => request()->routeIs('reports.*'),
-                                'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('reports.*'),
-                            ])>
-                                <span>Laporan</span>
-                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-current/20 bg-white/20" aria-hidden="true">
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M3 3v18h18"/>
-                                        <path d="M7 14 10 11 13 13 17 8"/>
-                                        <path d="M17 8h-3"/>
-                                        <path d="M17 8v3"/>
-                                    </svg>
-                                </span>
-                            </a>
+                            @can('view-reports')
+                                <a href="{{ route('reports.visits') }}" @class([
+                                    'flex items-center justify-between rounded-2xl border px-4 py-3.5 transition',
+                                    'border-cyan-300/60 bg-cyan-400 text-slate-950 shadow-[0_12px_30px_rgba(34,211,238,0.22)]' => request()->routeIs('reports.*'),
+                                    'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('reports.*'),
+                                ])>
+                                    <span>Laporan</span>
+                                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-current/20 bg-white/20" aria-hidden="true">
+                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M3 3v18h18"/>
+                                            <path d="M7 14 10 11 13 13 17 8"/>
+                                            <path d="M17 8h-3"/>
+                                            <path d="M17 8v3"/>
+                                        </svg>
+                                    </span>
+                                </a>
+                            @endcan
                         </div>
 
-                        <div class="space-y-2">
-                            <p class="px-3 text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Master Data</p>
-                            <a href="{{ route('master-data.clinics.index') }}" @class([
-                                'block rounded-2xl border px-4 py-3.5 transition',
-                                'border-white/20 bg-white text-slate-950 shadow-[0_10px_24px_rgba(15,23,42,0.18)]' => request()->routeIs('master-data.clinics.*'),
-                                'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('master-data.clinics.*'),
-                            ])>
-                                Master Data Poli
-                            </a>
-                            <a href="{{ route('master-data.doctors.index') }}" @class([
-                                'block rounded-2xl border px-4 py-3.5 transition',
-                                'border-white/20 bg-white text-slate-950 shadow-[0_10px_24px_rgba(15,23,42,0.18)]' => request()->routeIs('master-data.doctors.*'),
-                                'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('master-data.doctors.*'),
-                            ])>
-                                Master Data Dokter
-                            </a>
-                            <a href="{{ route('master-data.payment-methods.index') }}" @class([
-                                'block rounded-2xl border px-4 py-3.5 transition',
-                                'border-white/20 bg-white text-slate-950 shadow-[0_10px_24px_rgba(15,23,42,0.18)]' => request()->routeIs('master-data.payment-methods.*'),
-                                'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('master-data.payment-methods.*'),
-                            ])>
-                                Master Data Jenis Pembayaran
-                            </a>
-                        </div>
+                        @can('manage-master-data')
+                            <div class="space-y-2">
+                                <p class="px-3 text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Master Data</p>
+                                <a href="{{ route('master-data.clinics.index') }}" @class([
+                                    'block rounded-2xl border px-4 py-3.5 transition',
+                                    'border-white/20 bg-white text-slate-950 shadow-[0_10px_24px_rgba(15,23,42,0.18)]' => request()->routeIs('master-data.clinics.*'),
+                                    'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('master-data.clinics.*'),
+                                ])>
+                                    Master Data Poli
+                                </a>
+                                <a href="{{ route('master-data.doctors.index') }}" @class([
+                                    'block rounded-2xl border px-4 py-3.5 transition',
+                                    'border-white/20 bg-white text-slate-950 shadow-[0_10px_24px_rgba(15,23,42,0.18)]' => request()->routeIs('master-data.doctors.*'),
+                                    'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('master-data.doctors.*'),
+                                ])>
+                                    Master Data Dokter
+                                </a>
+                                <a href="{{ route('master-data.payment-methods.index') }}" @class([
+                                    'block rounded-2xl border px-4 py-3.5 transition',
+                                    'border-white/20 bg-white text-slate-950 shadow-[0_10px_24px_rgba(15,23,42,0.18)]' => request()->routeIs('master-data.payment-methods.*'),
+                                    'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('master-data.payment-methods.*'),
+                                ])>
+                                    Master Data Jenis Pembayaran
+                                </a>
+                            </div>
+                        @endcan
                     </nav>
 
-                    <div class="mt-6 rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 text-xs leading-5 text-slate-400">
-                        Data operasional dan master data memakai shell yang sama agar ritme visual tetap konsisten di semua halaman.
+                    <div class="mt-6 space-y-3">
+                        <div class="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-3 text-xs leading-5 text-slate-400">
+                            Data operasional dan master data memakai shell yang sama agar ritme visual tetap konsisten di semua halaman.
+                        </div>
+
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="inline-flex w-full items-center justify-center rounded-2xl border border-white/10 px-4 py-3 text-sm font-semibold text-slate-100 transition hover:bg-white/10">
+                                Logout
+                            </button>
+                        </form>
                     </div>
                 </div>
             </aside>

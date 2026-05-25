@@ -19,6 +19,8 @@ class AssessmentController extends Controller
      */
     public function create(Visit $visit): View
     {
+        $this->authorize('createAssessment', $visit);
+
         $visit->load(['patient', 'clinic', 'doctor']);
 
         return view('assessments.create', [
@@ -33,6 +35,8 @@ class AssessmentController extends Controller
      */
     public function store(StoreAssessmentRequest $request, Visit $visit): RedirectResponse
     {
+        $this->authorize('createAssessment', $visit);
+
         $this->ensureVisitCanBeAssessed($visit);
 
         DB::transaction(function () use ($request, $visit): void {
@@ -50,6 +54,8 @@ class AssessmentController extends Controller
      */
     public function edit(Assessment $assessment): View
     {
+        $this->authorize('update', $assessment);
+
         $assessment->load(['visit.patient', 'visit.clinic', 'visit.doctor']);
 
         return view('assessments.edit', [
@@ -63,6 +69,8 @@ class AssessmentController extends Controller
      */
     public function update(UpdateAssessmentRequest $request, Assessment $assessment): RedirectResponse
     {
+        $this->authorize('update', $assessment);
+
         $assessment->update($request->validated());
 
         return redirect()
@@ -75,7 +83,15 @@ class AssessmentController extends Controller
      */
     public function history(Patient $patient): View
     {
+        $user = request()->user();
+        $historyQuery = $patient->visits()->visibleTo($user);
+
+        if ($user->isDoctor() && ! $historyQuery->exists()) {
+            abort(403);
+        }
+
         $visits = $patient->visits()
+            ->visibleTo($user)
             ->with(['assessment', 'clinic', 'doctor'])
             ->whereHas('assessment')
             ->latest('visit_date')

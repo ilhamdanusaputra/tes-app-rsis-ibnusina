@@ -13,6 +13,8 @@ class ViewVisitReportTest extends TestCase
 
     public function test_visit_report_lists_required_columns_for_assessed_visits(): void
     {
+        $this->actingAsAdmin();
+
         $visit = Visit::factory()->create([
             'status' => Visit::STATUS_ASSESSED,
         ]);

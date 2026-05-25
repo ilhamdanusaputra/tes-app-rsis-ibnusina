@@ -14,6 +14,7 @@ class ManagePaymentMethodsTest extends TestCase
     public function test_payment_method_listing_renders_seeded_rows(): void
     {
         $this->seed();
+        $this->actingAsAdmin();
 
         $response = $this->get(route('master-data.payment-methods.index'));
 
@@ -24,6 +25,8 @@ class ManagePaymentMethodsTest extends TestCase
 
     public function test_creating_a_payment_method_persists_the_row(): void
     {
+        $this->actingAsAdmin();
+
         $response = $this->post(route('master-data.payment-methods.store'), [
             'name' => 'Perusahaan',
         ]);
@@ -38,6 +41,8 @@ class ManagePaymentMethodsTest extends TestCase
 
     public function test_updating_a_payment_method_changes_the_stored_name(): void
     {
+        $this->actingAsAdmin();
+
         $paymentMethod = PaymentMethod::factory()->create([
             'name' => 'Lama',
         ]);
@@ -57,6 +62,8 @@ class ManagePaymentMethodsTest extends TestCase
 
     public function test_payment_method_validation_rejects_duplicate_name(): void
     {
+        $this->actingAsAdmin();
+
         PaymentMethod::factory()->create([
             'name' => 'BPJS',
         ]);
@@ -72,6 +79,8 @@ class ManagePaymentMethodsTest extends TestCase
 
     public function test_deleting_a_referenced_payment_method_is_blocked(): void
     {
+        $this->actingAsAdmin();
+
         $visit = Visit::factory()->create();
 
         $response = $this->delete(route('master-data.payment-methods.destroy', $visit->paymentMethod));

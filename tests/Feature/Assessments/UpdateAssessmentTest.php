@@ -16,6 +16,7 @@ class UpdateAssessmentTest extends TestCase
             'chief_complaint' => 'Keluhan lama',
             'initial_diagnosis' => 'Diagnosis lama',
         ]);
+        $this->actingAsDoctor($assessment->visit->doctor);
 
         $response = $this->put(route('assessments.update', $assessment), [
             'chief_complaint' => 'Batuk dan pilek',

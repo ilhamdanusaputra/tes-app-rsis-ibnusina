@@ -6,9 +6,11 @@
                 <p class="mt-1 text-sm text-slate-600">Pantau identitas pasien dan status kunjungan rawat jalan dari satu layar kerja.</p>
             </div>
 
-            <a href="{{ route('patients.create') }}" class="inline-flex items-center justify-center rounded-2xl bg-cyan-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-cyan-800">
-                Daftar Rawat Jalan
-            </a>
+            @can('manage-registrations')
+                <a href="{{ route('patients.create') }}" class="inline-flex items-center justify-center rounded-2xl bg-cyan-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-cyan-800">
+                    Daftar Rawat Jalan
+                </a>
+            @endcan
         </div>
 
         <section class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
@@ -68,18 +70,20 @@
                                                 Isi asesmen
                                             </a>
                                         @endif
-                                        <a
-                                            href="{{ route('patients.edit', $visit) }}"
-                                            title="Edit data pasien"
-                                            aria-label="Edit data pasien"
-                                            class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-300 text-slate-700 transition hover:bg-slate-100"
-                                        >
-                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M12 20h9"/>
-                                                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4z"/>
-                                            </svg>
-                                            <span class="sr-only">Edit data pasien</span>
-                                        </a>
+                                        @can('manage-registrations')
+                                            <a
+                                                href="{{ route('patients.edit', $visit) }}"
+                                                title="Edit data pasien"
+                                                aria-label="Edit data pasien"
+                                                class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-300 text-slate-700 transition hover:bg-slate-100"
+                                            >
+                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M12 20h9"/>
+                                                    <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4z"/>
+                                                </svg>
+                                                <span class="sr-only">Edit data pasien</span>
+                                            </a>
+                                        @endcan
                                         <a
                                             href="{{ route('assessments.history', $visit->patient) }}"
                                             title="Lihat riwayat"
@@ -93,22 +97,24 @@
                                             </svg>
                                             <span class="sr-only">Lihat riwayat</span>
                                         </a>
-                                        <form action="{{ route('patients.cancel', $visit) }}" method="POST">
-                                            @csrf
-                                            @method('PATCH')
-                                            <button
-                                                type="submit"
-                                                title="Batalkan kunjungan"
-                                                aria-label="Batalkan kunjungan"
-                                                class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-rose-200 text-rose-700 transition hover:bg-rose-50"
-                                            >
-                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                    <path d="M18 6 6 18"/>
-                                                    <path d="m6 6 12 12"/>
-                                                </svg>
-                                                <span class="sr-only">Batalkan kunjungan</span>
-                                            </button>
-                                        </form>
+                                        @can('manage-registrations')
+                                            <form action="{{ route('patients.cancel', $visit) }}" method="POST">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button
+                                                    type="submit"
+                                                    title="Batalkan kunjungan"
+                                                    aria-label="Batalkan kunjungan"
+                                                    class="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-rose-200 text-rose-700 transition hover:bg-rose-50"
+                                                >
+                                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <path d="M18 6 6 18"/>
+                                                        <path d="m6 6 12 12"/>
+                                                    </svg>
+                                                    <span class="sr-only">Batalkan kunjungan</span>
+                                                </button>
+                                            </form>
+                                        @endcan
                                     </div>
                                 </td>
                             </tr>

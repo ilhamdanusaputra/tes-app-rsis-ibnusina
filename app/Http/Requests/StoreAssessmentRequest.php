@@ -12,7 +12,9 @@ class StoreAssessmentRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $visit = $this->route('visit');
+
+        return $visit !== null && (bool) $this->user()?->can('createAssessment', $visit);
     }
 
     /**

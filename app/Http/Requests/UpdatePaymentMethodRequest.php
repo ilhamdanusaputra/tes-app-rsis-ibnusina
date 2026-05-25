@@ -13,7 +13,7 @@ class UpdatePaymentMethodRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return (bool) $this->user()?->can('manage-master-data');
     }
 
     /**

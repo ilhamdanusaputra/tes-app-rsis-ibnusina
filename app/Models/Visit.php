@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\VisitFactory;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -92,5 +93,21 @@ class Visit extends Model
     public function scopeWithStatus(Builder $query, string $status): Builder
     {
         return $query->where('status', $status);
+    }
+
+    /**
+     * Scope the query to visits visible to the authenticated user.
+     */
+    public function scopeVisibleTo(Builder $query, Authenticatable|User $user): Builder
+    {
+        if ($user->isAdmin()) {
+            return $query;
+        }
+
+        if ($user->isDoctor() && $user->doctor_id !== null) {
+            return $query->where('doctor_id', $user->doctor_id);
+        }
+
+        return $query->whereRaw('1 = 0');
     }
 }

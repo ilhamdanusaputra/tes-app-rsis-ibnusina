@@ -72,6 +72,14 @@ class DoctorController extends Controller
      */
     public function destroy(Doctor $doctor): RedirectResponse
     {
+        if ($doctor->user()->exists()) {
+            return redirect()
+                ->route('master-data.doctors.index')
+                ->withErrors([
+                    'doctor' => 'Dokter tidak dapat dihapus karena masih terhubung dengan akun login.',
+                ]);
+        }
+
         if ($doctor->visits()->exists()) {
             return redirect()
                 ->route('master-data.doctors.index')

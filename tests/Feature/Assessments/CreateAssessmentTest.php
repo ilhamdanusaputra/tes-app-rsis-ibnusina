@@ -15,6 +15,7 @@ class CreateAssessmentTest extends TestCase
         $visit = Visit::factory()->create([
             'status' => Visit::STATUS_REGISTERED,
         ]);
+        $this->actingAsDoctor($visit->doctor);
 
         $response = $this->post(route('assessments.store', $visit), [
             'chief_complaint' => 'Demam sejak dua hari',
@@ -45,6 +46,7 @@ class CreateAssessmentTest extends TestCase
         $visit = Visit::factory()->create([
             'status' => Visit::STATUS_REGISTERED,
         ]);
+        $this->actingAsDoctor($visit->doctor);
 
         $visit->assessment()->create([
             'chief_complaint' => 'Nyeri kepala',
@@ -75,6 +77,7 @@ class CreateAssessmentTest extends TestCase
         $visit = Visit::factory()->create([
             'status' => Visit::STATUS_CANCELLED,
         ]);
+        $this->actingAsDoctor($visit->doctor);
 
         $response = $this->post(route('assessments.store', $visit), [
             'chief_complaint' => 'Demam',

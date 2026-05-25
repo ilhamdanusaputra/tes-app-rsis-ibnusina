@@ -8,6 +8,7 @@ Aplikasi ini dibuat dengan Laravel 12 untuk kebutuhan tes praktik IT Programmer.
 - asesmen rawat jalan per kunjungan
 - riwayat asesmen pasien
 - laporan kunjungan dengan filter pasien, tanggal, dokter, diagnosis, dan status
+- login berbasis role `admin` dan `dokter`
 
 ## Stack
 
@@ -71,6 +72,16 @@ npm run dev
 - App: `http://127.0.0.1:8000`
 - Adminer: `http://127.0.0.1:8080`
 
+## Akun Demo Login
+
+Seeder bawaan membuat akun login berikut dengan password yang sama:
+
+- Admin: `admin@rsis.test`
+- Dokter: `dr.andi.pratama@rsis.test`
+- Dokter: `dr.siti.lestari@rsis.test`
+
+Password semua akun demo: `password`
+
 ## Kredensial Database Docker
 
 - Host: `127.0.0.1`
@@ -90,5 +101,5 @@ php artisan test
 
 - Status kunjungan yang digunakan: `registered`, `assessed`, `cancelled`
 - Satu kunjungan hanya memiliki satu asesmen
-- `php artisan migrate:fresh --seed` akan mengisi data master poli, dokter, dan metode pembayaran, sekaligus data demo pasien, kunjungan, dan asesmen
+- `php artisan migrate:fresh --seed` akan mengisi data master poli, dokter, dan metode pembayaran, sekaligus data demo pasien, kunjungan, asesmen, dan akun login role-based
 - Dataset demo bawaan mencakup kunjungan `registered`, `assessed`, dan `cancelled`, termasuk pasien dengan riwayat lebih dari satu kunjungan agar halaman riwayat asesmen dan laporan langsung bisa direview

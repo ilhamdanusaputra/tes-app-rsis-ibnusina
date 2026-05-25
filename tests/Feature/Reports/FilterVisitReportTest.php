@@ -14,6 +14,8 @@ class FilterVisitReportTest extends TestCase
 
     public function test_report_filters_rows_and_total_by_patient_date_doctor_diagnosis_and_status(): void
     {
+        $this->actingAsAdmin();
+
         $doctor = Doctor::factory()->create([
             'name' => 'dr. Laporan',
         ]);
@@ -60,6 +62,8 @@ class FilterVisitReportTest extends TestCase
 
     public function test_registered_and_cancelled_filters_include_visits_without_assessment(): void
     {
+        $this->actingAsAdmin();
+
         $registeredVisit = Visit::factory()->create([
             'status' => Visit::STATUS_REGISTERED,
         ]);
