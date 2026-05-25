@@ -41,5 +41,11 @@ class OutpatientNavigationSmokeTest extends TestCase
         $this->get(route('reports.visits'))
             ->assertOk()
             ->assertSee('Laporan Kunjungan');
+
+        $this->get(route('master-data.clinics.index'))
+            ->assertOk()
+            ->assertSee('Master Data Poli')
+            ->assertSee('Master Data Dokter')
+            ->assertSee('Master Data Jenis Pembayaran');
     }
 }

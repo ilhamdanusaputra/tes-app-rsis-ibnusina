@@ -48,6 +48,9 @@
     <section class="space-y-5 rounded-3xl bg-slate-50 p-5">
         <div>
             <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Data Kunjungan</h3>
+            <p class="mt-2 text-sm text-slate-600">
+                Opsi poli, dokter, dan jenis pembayaran dikelola dari menu master data di sidebar.
+            </p>
         </div>
 
         <div class="grid gap-5">

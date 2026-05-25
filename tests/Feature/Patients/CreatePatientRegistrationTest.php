@@ -78,4 +78,39 @@ class CreatePatientRegistrationTest extends TestCase
         $response->assertSee($doctor->name);
         $response->assertSee(Visit::STATUS_REGISTERED);
     }
+
+    public function test_patient_registration_accepts_master_data_rows_created_after_seed(): void
+    {
+        $this->seed();
+
+        $clinic = Clinic::factory()->create([
+            'name' => 'Poli Saraf',
+        ]);
+        $doctor = Doctor::factory()->create([
+            'name' => 'dr. Maya Kusuma',
+        ]);
+        $paymentMethod = PaymentMethod::factory()->create([
+            'name' => 'Perusahaan',
+        ]);
+
+        $response = $this->post(route('patients.store'), [
+            'name' => 'Rani Puspita',
+            'date_of_birth' => '1992-08-11',
+            'gender' => 'Perempuan',
+            'phone_number' => '081377777777',
+            'address' => 'Jl. Anggrek No. 9',
+            'visit_date' => '2026-05-27',
+            'clinic_id' => $clinic->id,
+            'doctor_id' => $doctor->id,
+            'payment_method_id' => $paymentMethod->id,
+        ]);
+
+        $response->assertRedirect(route('patients.index'));
+
+        $this->assertDatabaseHas('visits', [
+            'clinic_id' => $clinic->id,
+            'doctor_id' => $doctor->id,
+            'payment_method_id' => $paymentMethod->id,
+        ]);
+    }
 }
