@@ -13,7 +13,7 @@
             <aside class="w-full shrink-0 border-b border-slate-200/70 bg-slate-950/95 px-4 py-4 text-slate-100 shadow-xl shadow-cyan-950/10 backdrop-blur sm:px-6 lg:h-screen lg:w-[320px] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:border-white/10 lg:px-5 lg:py-5">
                 <div class="mx-auto flex h-full max-w-sm flex-col rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.96),rgba(15,23,42,0.88))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                     <div class="rounded-[26px] border border-white/10 bg-white/5 p-5">
-                        <p class="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-300">Aplikasi Tes IT RSIS Ibnu Sina</p>
+                        <p class="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-300">Aplikasi Tes IT RSI Ibnu Sina</p>
                         <h1 class="mt-3 text-[2rem] font-semibold leading-tight text-white">Pencatatan Rawat Jalan Pasien</h1>
                         <p class="mt-3 text-sm leading-6 text-slate-300">Silahkan pilih menu di bawah ini untuk melanjutkan.</p>
                     </div>
@@ -27,7 +27,17 @@
                                 'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('patients.*', 'assessments.*'),
                             ])>
                                 <span>Pendaftaran</span>
-                                <span class="text-xs font-semibold uppercase tracking-[0.24em]">RJ</span>
+                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-current/20 bg-white/20" aria-hidden="true">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 3h6"/>
+                                        <path d="M10 3v4"/>
+                                        <path d="M14 3v4"/>
+                                        <path d="M5 8h14"/>
+                                        <rect x="4" y="5" width="16" height="15" rx="2"/>
+                                        <path d="M8 12h3"/>
+                                        <path d="M8 16h8"/>
+                                    </svg>
+                                </span>
                             </a>
                             <a href="{{ route('reports.visits') }}" @class([
                                 'flex items-center justify-between rounded-2xl border px-4 py-3.5 transition',
@@ -35,7 +45,14 @@
                                 'border-transparent text-slate-200 hover:border-white/10 hover:bg-white/8 hover:text-white' => ! request()->routeIs('reports.*'),
                             ])>
                                 <span>Laporan</span>
-                                <span class="text-xs font-semibold uppercase tracking-[0.24em]">Data</span>
+                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-current/20 bg-white/20" aria-hidden="true">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 3v18h18"/>
+                                        <path d="M7 14 10 11 13 13 17 8"/>
+                                        <path d="M17 8h-3"/>
+                                        <path d="M17 8v3"/>
+                                    </svg>
+                                </span>
                             </a>
                         </div>
 
