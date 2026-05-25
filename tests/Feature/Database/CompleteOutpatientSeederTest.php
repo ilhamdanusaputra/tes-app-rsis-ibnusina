@@ -3,6 +3,7 @@
 namespace Tests\Feature\Database;
 
 use App\Models\Patient;
+use App\Models\User;
 use App\Models\Visit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -15,11 +16,16 @@ class CompleteOutpatientSeederTest extends TestCase
     {
         $this->seed();
 
+        $this->assertDatabaseHas('users', [
+            'email' => 'admin@rsis.test',
+            'role' => User::ROLE_ADMIN,
+        ]);
         $this->assertGreaterThanOrEqual(6, Patient::query()->count());
         $this->assertGreaterThanOrEqual(8, Visit::query()->count());
         $this->assertGreaterThanOrEqual(3, Visit::query()->withStatus(Visit::STATUS_ASSESSED)->count());
         $this->assertGreaterThanOrEqual(1, Visit::query()->withStatus(Visit::STATUS_REGISTERED)->count());
         $this->assertGreaterThanOrEqual(1, Visit::query()->withStatus(Visit::STATUS_CANCELLED)->count());
+        $this->assertGreaterThanOrEqual(5, User::query()->count());
     }
 
     public function test_database_seeder_creates_patient_history_and_report_filter_coverage(): void

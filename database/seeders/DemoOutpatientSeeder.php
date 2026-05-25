@@ -7,7 +7,6 @@ use App\Models\Clinic;
 use App\Models\Doctor;
 use App\Models\Patient;
 use App\Models\PaymentMethod;
-use App\Models\User;
 use App\Models\Visit;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Collection;
@@ -22,33 +21,6 @@ class DemoOutpatientSeeder extends Seeder
         $clinics = Clinic::query()->orderBy('id')->get()->keyBy('name');
         $doctors = Doctor::query()->orderBy('id')->get()->keyBy('name');
         $paymentMethods = PaymentMethod::query()->orderBy('id')->get()->keyBy('name');
-
-        User::query()->updateOrCreate(
-            ['email' => 'admin@rsis.test'],
-            [
-                'name' => 'Admin RSIS',
-                'role' => User::ROLE_ADMIN,
-                'doctor_id' => null,
-                'password' => 'password',
-            ],
-        );
-
-        foreach ($doctors as $doctor) {
-            $slug = str($doctor->name)
-                ->lower()
-                ->replaceMatches('/[^a-z0-9]+/', '.')
-                ->trim('.');
-
-            User::query()->updateOrCreate(
-                ['email' => "{$slug}@rsis.test"],
-                [
-                    'name' => $doctor->name,
-                    'role' => User::ROLE_DOCTOR,
-                    'doctor_id' => $doctor->id,
-                    'password' => 'password',
-                ],
-            );
-        }
 
         $patientOne = Patient::factory()->create([
             'name' => 'Bapak Hendra Gunawan',
