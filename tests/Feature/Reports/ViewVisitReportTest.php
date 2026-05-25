@@ -29,5 +29,7 @@ class ViewVisitReportTest extends TestCase
         $response->assertSee($visit->doctor->name);
         $response->assertSee('Sinusitis');
         $response->assertSee('Total Kunjungan');
+        $response->assertSee('Detail assessment');
+        $response->assertSee(route('assessments.edit', $visit->assessment));
     }
 }

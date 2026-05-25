@@ -67,6 +67,7 @@
                             <th class="px-4 py-3 font-semibold">Dokter</th>
                             <th class="px-4 py-3 font-semibold">Diagnosis Awal</th>
                             <th class="px-4 py-3 font-semibold">Status</th>
+                            <th class="px-4 py-3 font-semibold">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -82,10 +83,22 @@
                                         {{ $visit->status }}
                                     </span>
                                 </td>
+                                <td class="px-4 py-4">
+                                    @if ($visit->assessment)
+                                        <a
+                                            href="{{ route('assessments.edit', $visit->assessment) }}"
+                                            class="inline-flex items-center justify-center rounded-2xl border border-cyan-200 px-3 py-2 text-xs font-semibold text-cyan-700 transition hover:bg-cyan-50"
+                                        >
+                                            Detail assessment
+                                        </a>
+                                    @else
+                                        <span class="text-xs font-medium text-slate-400">-</span>
+                                    @endif
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-4 py-12 text-center text-slate-500">
+                                <td colspan="7" class="px-4 py-12 text-center text-slate-500">
                                     Tidak ada data kunjungan yang sesuai dengan filter.
                                 </td>
                             </tr>
